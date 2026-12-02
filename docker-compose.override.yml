@@ -1,0 +1,15 @@
+services:
+  backend:
+    environment:
+      - ENV=staging
+      - LOG_LEVEL=DEBUG
+      - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+    deploy:
+      replicas: 1
+
+  postgres:
+    ports:
+      - "5432:5432"
